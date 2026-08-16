@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Website</title>
+   <style>
+    /* ALL GOOGLE FONTS DECLARED AT TOP */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #111827;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    padding: 30px;
+}
+
+/* NAVBAR STRUCTURE */
+.navbar{
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-logo{
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-image: url("./Assets/logo.png");
+    background-size: cover;
+}
+
+.nav-centre ul{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+}
+
+.nav-centre ul li{
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.75);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-centre ul li:hover{
+    color: #d4a15a;
+}
+
+.nav-right .nav-cta {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #d4a15a;
+    border-radius: 30px;
+    color: #d4a15a;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-right .nav-cta:hover{
+    background: #d4a15a;
+    color: #111827;
+}
+
+/* HERO SECTION */
+.hero{
+    width: 100%;
+    height: 80vh;
+    border-radius: 25px;
+    background: linear-gradient(to right, rgba(5,10,20,0.95) 0%, rgba(5,10,20,0.85) 50%, rgba(5,10,20,0.1) 100%), url("./Assets/main-hero-img.png");
+    background-size: cover;
+    background-position: center;
+    margin-top:30px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.hero-content{
+    width: 50%;
+    padding-top: 120px;
+    padding-left: 60px;
+}
+
+.hero-top h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.hero-top p{
+    width: 85%;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+}
+
+.hero-btns{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn1{
+    padding: 16px 35px;
+    background: #d4a15a;
+    color: #111827;
+    border-radius: 35px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn1:hover{
+    transform: translateY(-4px);
+}
+
+.btn2{
+    padding: 16px 35px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 35px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn2:hover{
+    border-color: #d4a15a;
+    color: #d4a15a;
+}
+
+/* PREMIUM SERVICES SECTIONS */
+.teeths {
+    background-color: #0d1622;
+    min-height: 450px;
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    border-radius: 25px;
+    margin-bottom: 40px;
+}
+
+.section-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.teeth1 img, .teeth2 img {
+    display: block;
+    max-width: 100%;
+}
+
+.teeth2 {
+    position: relative;
+}
+
+.teeth2::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 10%;
+    width: 1px;
+    height: 80%;
+    background: linear-gradient(to bottom, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0.3) 50%, rgba(212, 175, 55, 0) 100%);
+}
+
+.section-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.section-right h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.6rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.section-right p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #8fa0b5;
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+.btn-group-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.section-right .btn, .section-right .btn-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 12px 26px;
+    border-radius: 25px;
+}
+
+.btn-primary:hover {
+    background: #d4af37;
+    color: #0d1622;
+    border-color: #d4af37;
+}
+
+.btn-link {
+    color: #ffffff;
+    gap: 10px;
+}
+
+.play-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #d4af37;
+}
+
+/* LOCATIONS GRID SETUP */
+.location {
+    background-color: #050b14;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    border-radius: 25px;
+    margin-bottom: 40px;
+}
+/* Assigning background images to your specific classes */
+.location1 .top-img {
+    background-image: url('./Assets/lo-img1.png'); /* Replace with your image path */
+}
+.location2 .top-img {
+    background-image: url('./Assets/lo-img2.png'); /* Replace with your image path */
+}
+.location3 .top-img {
+    background-image: url('./Assets/lo-img3.png'); /* Replace with your image path */
+}
+.location h2 {
+    grid-column: 1 / -1;
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+}
+
+.locations {
+    background-color: #0d1622;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: 0.3s ease;
+}
+
+.locations:hover {
+    transform: translateY(-5px);
+}
+
+.top-img {
+    width: 100%;
+    height: 220px;
+    background-color: #1a2638;
+    background-size: cover;
+    background-position: center;
+}
+
+.location-content {
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.location-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.location-content p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #8fa0b5;
+    margin-bottom: 30px;
+}
+
+.location-content .details-tag {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #d4af37;
+    text-decoration: none;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+/* FORM LAYOUT CONTROLS */
+.form-section {
+    background-color: #050b14;
+    padding: 100px 60px;
+    font-family: 'Montserrat', sans-serif;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    border-radius: 25px;
+    margin-bottom: 40px;
+}
+
+.form-left h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.form-left h2 span {
+    color: #d4af37;
+}
+
+.form-desc {
+    color: #8fa0b5;
+    margin-bottom: 45px;
+    font-size: 0.95rem;
+}
+
+.benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.benefit-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d4af37;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.input-group.full-width {
+    grid-column: span 2;
+}
+
+.appointment-form input, .appointment-form select, .appointment-form textarea {
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    border: 1px solid rgba(143, 160, 181, 0.2);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    appearance: none;
+}
+
+.select-wrapper::after {
+    content: '▾';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #d4af37;
+    pointer-events: none;
+}
+
+.form-submit-container {
+    grid-column: span 2;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.submit-btn {
+    background: linear-gradient(90deg, #f2c974 0%, #e0b356 100%);
+    border: none;
+    padding: 12px 14px 12px 35px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    font-weight: 500;
+}
+
+.arrow-circle {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* FOOTER ELEMENTS */
+.footer-section {
+    background-color: #050b14;
+    padding: 60px 40px 30px;
+    border-radius: 25px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr 1.1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-top h3{
+    font-family: 'Cinzel', serif;
+    margin-bottom: 20px;
+}
+
+.footer-top ul {
+    list-style: none;
+}
+
+.footer-top ul li {
+    margin-bottom: 12px;
+}
+
+.footer-top ul li a {
+    color: #8fa0b5;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.social-media .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.social-media .logo-icon {
+    color: #d4af37;
+    font-size: 1.5rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.social-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.contact-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #8fa0b5;
+    font-size: 0.9rem;
+}
+
+.last-line {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+    text-align: center;
+    color: #5c6e84;
+    font-size: 0.85rem;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media(max-width: 1100px){
+    .hero-content { width: 80%; }
+    .hero-top h1 { font-size: 3.5rem; }
+    .nav-centre { display: none; }
+}
+
+@media (max-width: 992px) {
+    .teeths, .form-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .location, .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .btn-group-row {
+        justify-content: center;
+    }
+    .section-right, .form-left {
+        text-align: center;
+        align-items: center;
+    }
+}
+
+@media(max-width: 768px){
+    body { padding: 10px; }
+    .hero-content { width: 100%; padding-left: 20px; padding-top: 80px; }
+    .hero-top h1 { font-size: 2.5rem; }
+    .location, .footer-top { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .input-group.full-width { grid-column: span 1; }
+    .form-submit-container { grid-column: span 1; }
+}
+   </style>
+</head>
+<body>
+
+    <!-- NAVBAR CONTAINER -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="nav-logo"></div>
+        </div>
+        <div class="nav-centre">
+            <ul>
+                <li>HOME</li>
+                <li>SERVICES</li>
+                <li>ABOUT US</li>
+                <li>TESTIMONIALS</li>
+                <li>BLOG</li>
+                <li>CONTACT</li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-cta">BOOK A CALL</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-top">
+                <h1>Excellence in Modern Dentistry</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque similique sed quo iusto ad placeat
+                   perspiciatis consequuntur. Facilis voluptate libero incidunt fuga quos.</p>
+            </div>
+            <div class="hero-btns">
+                <div class="btn1">Appointment</div>
+                <div class="btn2">Call</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PREMIUM SERVICES SECTIONS -->
+    <section class="teeths">
+        <div class="section-left">
+            <div class="teeth1">
+                <img src="./Assets/teeth1.png" height="180px" alt="Teeth Structural View 1">
+            </div>
+            <div class="teeth2">
+                <img src="./Assets/teeth2.png" height="180px" alt="Teeth Structural View 2">
+            </div>
+        </div>
+        <div class="section-right">
+            <h2>Premium Services</h2>
+            <p>Experience a transformative approach to oral health. Utilizing cutting-edge 3D imaging and biocompatible
+               restorative materials, we craft bespoke treatment plans designed to preserve your natural smile.</p>
+            <div class="btn-group-row">
+                <a href="#" class="btn btn-primary">Explore Treatments</a>
+                <a href="#" class="btn-link">
+                    <span class="play-icon">✦</span>
+                    Our Technology
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLINICS SECTION -->
+    <section class="location">
+        <h2>OUR CLINICS</h2>
+        <div class="locations location1">
+            <div class="top-img"></div>
+            <div class="location-content">
+                <h3>Bespoke Suites</h3>
+                <p>Our private clinical suites are meticulously crafted to provide a tranquil, anxiety-free atmosphere.</p>
+                <a href="#" class="details-tag">Explore Suite</a>
+            </div>
+        </div>
+        <div class="locations location2">
+            <div class="top-img"></div>
+            <div class="location-content">
+                <h3>Advanced Diagnostics</h3>
+                <p>Equipped with state-of-the-art low-radiation 3D imaging and AI-driven diagnostic suites.</p>
+                <a href="#" class="details-tag">Our Tech</a>
+            </div>
+        </div>
+        <div class="locations location3">
+            <div class="top-img"></div>
+            <div class="location-content">
+                <h3>Sterile Design</h3>
+                <p>Exceeding international healthcare standards with medical-grade air purification environments.</p>
+                <a href="#" class="details-tag">View Safety</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT FORM -->
+    <section class="form-section">
+        <div class="form-left">
+            <h2>Schedule Your <br><span>Appointment</span></h2>
+            <p class="form-desc">We're here to help you achieve your healthiest, brightest smile. Book your visit today!</p>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <span class="benefit-icon">✦</span>
+                    <span class="benefit-text">Advanced Technology</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">✦</span>
+                    <span class="benefit-text">Comfortable Environment</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">✦</span>
+                    <span class="benefit-text">Experienced Professionals</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-right">
+            <form action="#" method="POST" class="appointment-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="date" required>
+                    </div>
+                    <div class="input-group select-wrapper">
+                        <select required>
+                            <option value="" disabled selected hidden>Preferred Time</option>
+                            <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                            <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                            <option value="evening">Evening (4:00 PM - 7:00 PM)</option>
+                        </select>
+                    </div>
+                    <div class="input-group select-wrapper">
+                        <select required>
+                            <option value="" disabled selected hidden>Treatment / Service</option>
+                            <option value="cosmetic">Cosmetic Dentistry</option>
+                            <option value="implant">Dental Implants</option>
+                            <option value="checkup">Routine Checkup & Cleaning</option>
+                        </select>
+                    </div>
+                    <div class="input-group full-width">
+                        <textarea placeholder="Message (Optional)" rows="4"></textarea>
+                    </div>
+                </div>
+                <div class="form-submit-container">
+                    <button type="submit" class="submit-btn">
+                        <span>Book Appointment</span>
+                        <span class="arrow-circle">›</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+        <div class="footer-top">
+            <div class="social-media">
+                <div class="footer-logo">
+                    <span class="logo-icon">⊙</span> 
+                    <h2>AuraDental</h2>
+                </div>
+                <p class="brand-desc">Committed to providing exceptional dental care in a comfortable environment.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-btn">f</a>
+                    <a href="#" class="social-btn">📷</a>
+                    <a href="#" class="social-btn">𝕏</a>
+                    <a href="#" class="social-btn">in</a>
+                </div>
+            </div>
+            
+            <div class="quick-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home <span class="link-arrow">›</span></a></li>
+                    <li><a href="#">About Us <span class="link-arrow">›</span></a></li>
+                    <li><a href="#">Services <span class="link-arrow">›</span></a></li>
+                    <li><a href="#">Our Team <span class="link-arrow">›</span></a></li>
+                    <li><a href="#">Contact <span class="link-arrow">›</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="services">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">General Dentistry</a></li>
+                    <li><a href="#">Cosmetic Dentistry</a></li>
+                    <li><a href="#">Restorative Dentistry</a></li>
+                    <li><a href="#">Teeth Whitening</a></li>
+                    <li><a href="#">Dental Implants</a></li>
+                </ul>
+            </div>
+            
+            <div class="contact-links">
+                <h3>Contact Us</h3>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <p>123 Dental Care Blvd.<br>Smile City, SC 12345</p>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <p>(123) 456-7890</p>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">✉</span>
+                    <p>info@auradental.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="last-line">
+            <p>&copy; 2026 AuraDental. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
